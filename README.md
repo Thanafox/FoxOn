@@ -6,6 +6,26 @@
 
 FoxOn 是一个本地运行的中文技术日报与 Web 看板。它按时间窗口聚合新闻、GitHub 项目、论文与社区讨论，按兴趣排序、跨日去重，生成 Markdown。AI 摘要和自动运行均为可选项，发布版默认关闭。
 
+## 界面预览
+
+**情报看板** · 浏览当期精选，按分类或来源筛选，按推荐分排序，查看各话题的报道数量。
+
+![FoxOn 情报看板，展示焦点精选、分类列表、焦点话题和情报概览](docs/screenshots/dashboard.png)
+
+<details>
+<summary><strong>我的焦点</strong> · 添加关键词，对照不同来源的报道</summary>
+
+![我的焦点页面，展示 Fox on 关键词输入框和跨来源话题](docs/screenshots/focus.png)
+
+</details>
+
+<details>
+<summary><strong>情报详情（深色模式）</strong> · 阅读 AI 摘要、收藏条目或跳转到原文</summary>
+
+![深色模式下的技术新闻详情，展示来源、推荐分、AI 摘要和原文入口](docs/screenshots/detail-dark.png)
+
+</details>
+
 ## 快速开始
 
 使用 Python 3.12，无需安装第三方依赖。解压后在 FoxOn 目录打开终端。

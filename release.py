@@ -7,6 +7,7 @@ FILES = (
     'main.py', 'sources.py', 'dashboard.py', 'settings.py', 'scheduler.py',
     'foxon.py', 'release.py', 'foxon.cmd', 'dashboard.cmd', 'run.cmd', 'schedule.ps1',
     'web/app.js', 'web/index.html', 'web/style.css', 'web/radar.svg',
+    'docs/screenshots/dashboard.png', 'docs/screenshots/focus.png', 'docs/screenshots/detail-dark.png',
     'test_radar.py', 'test_dashboard.py', 'test_settings.py',
 )
 
