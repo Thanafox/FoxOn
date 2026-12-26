@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><title>FoxOn · 技术情报看板</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/style.css"><link rel="icon" href="/radar.svg">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="#home" aria-label="FoxOn" title="FoxOn · 聚焦你关心的技术"><img src="/radar.svg" width="42" height="42" alt=""><b>Fox<span>On</span></b></a>
+<nav><a href="#home">情报看板</a><a href="#focus">我的焦点</a><a href="#saved">我的收藏</a><a href="#history">历史日报</a></nav>
+<label class="search"><i data-i="search"></i><input id="query" type="search" placeholder="搜索情报..." aria-label="搜索情报"><kbd>Ctrl K</kbd></label>
+<button id="theme" aria-label="切换深浅主题"></button>
+</div></header>
+<main class="wrap" id="app" aria-live="polite">正在读取本地日报…</main>
+<dialog id="modal"></dialog>
+<div id="toast" role="status"></div>
+<template id="forest">
+<svg class="art" aria-hidden="true" viewBox="0 0 760 300" preserveAspectRatio="xMaxYMax meet">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ffe7c8"/><stop offset=".64" stop-color="#fff2d4"/><stop offset="1" stop-color="#efb976"/></linearGradient>
+ <linearGradient id="mist"><stop stop-color="#fff6e6"/><stop offset=".47" stop-color="#fff6e6" stop-opacity="0"/></linearGradient>
+ <linearGradient id="dawn" x2="0" y2="1"><stop stop-color="#ffb04a"/><stop offset="1" stop-color="#ffeab1"/></linearGradient>
+ <linearGradient id="fur" x2=".84" y2=".42"><stop stop-color="#ffbd39"/><stop offset=".55" stop-color="#fa7718"/><stop offset="1" stop-color="#d94712"/></linearGradient>
+ <linearGradient id="socks" x2=".2" y2="1"><stop stop-color="#ca4515"/><stop offset=".78" stop-color="#352930"/></linearGradient>
+ <linearGradient id="cream" x2=".5" y2="1"><stop stop-color="#fffceb"/><stop offset="1" stop-color="#ffdb9c"/></linearGradient>
+ <path id="pine" d="M0 0l-5 22 3-1-7 16 4-1-8 14 6-1-10 17 8-2-12 19 11-3-14 18 22-5v13h4V93l20 6-11-19 9 4-13-21 9 3-10-17 6 3-8-19 4 3-6-16 3 2Z"/>
+ <g id="grove"><use href="#pine" transform="translate(0 26) scale(.59)"/><use href="#pine" transform="translate(18 13) scale(.7)"/><use href="#pine" transform="translate(37 31) scale(.65)"/><use href="#pine" transform="translate(56) scale(.94)"/><use href="#pine" transform="translate(77 21) scale(.78)"/></g>
+ <path id="glint" d="M0-13Q1-2 10 0 1 1 0 13-1 1-10 0-1-1 0-13"/>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".64" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<rect width="760" height="300" fill="url(#sky)"/>
+<circle cx="472" cy="143" r="116" fill="url(#dawn)"/>
+<g fill="none" stroke="#fff9e0" stroke-width="1.2"><circle cx="472" cy="143" r="126"/><circle cx="472" cy="143" r="155" stroke-dasharray="1 6"/></g>
+<g fill="#fff9dc"><path d="M177 116q64-6 142-4l26 3 79 2zm184 17 55-2 22 3h-77zm196-52 67-5 81 4zm79-11 43-4 49 4z"/></g>
+<path fill="#f2c693" d="M0 193 207 138l48 13 39-14 17 2 29-8 67 24 85 18 144-64 29 8 46-27 49-8v218H0"/>
+<path fill="#d9b589" d="M0 190 189 139l53 30 28-6 97 34 121-24 75 5 67-27 50-4 80-28v181H0"/>
+<path fill="#acac91" d="m0 211 203-27 44 4 64-13 71 23 67-8 47 20 77-31 54-11 77-39 56 5v166H0"/>
+<path fill="#819587" d="M0 251q154-78 282-43t164 4q97-30 157-19 85-41 157-48v155H0"/>
+<g fill="#819587"><use href="#grove" transform="translate(584 174) scale(.34)"/><use href="#grove" transform="translate(615 151) scale(.5)"/><use href="#grove" transform="translate(659 126) scale(.66)"/><use href="#grove" transform="translate(706 94) scale(.85)"/></g>
+<path fill="#567772" d="M0 258 229 216l106 24 105-17 76 8 81-27 67-5 96-35v136H0"/>
+<g fill="#567772"><use href="#grove" transform="translate(262 197) scale(.45)"/><use href="#grove" transform="translate(311 210) scale(.47)"/><use href="#grove" transform="translate(360 190) scale(.68)"/><use href="#grove" transform="translate(402 176) scale(.79)"/><use href="#grove" transform="translate(632 139) scale(.86)"/><use href="#grove" transform="translate(703 83) scale(1.14)"/></g>
+<g fill="#2e5253"><use href="#grove" transform="translate(672 96) scale(1.55)"/><use href="#grove" transform="translate(315 223) scale(.7)"/><use href="#pine" transform="translate(726 43) scale(1.95)"/><path d="M64 300q243-71 367-55 182 11 329-77v132"/></g>
+<g fill="#1d393e"><use href="#pine" transform="translate(761 -16) scale(2.9)"/><use href="#pine" transform="translate(694 145) scale(1.4)"/><use href="#pine" transform="translate(672 184) scale(1)"/></g>
+<path fill="#203b40" d="M107 300q174-13 271-33l47-8 80-3 119 9 136-29v64"/>
+<path fill="#45605a" d="m359 274 71-17 85-2 73 7-84 13-39-5z"/>
+<path fill="#152d32" d="M480 255q-84 4-12 10h105q78-4-8-12"/>
+<!-- Tail with a pale brush -->
+<path fill="url(#fur)" d="M523 238q48-51 93-48 32 0 56-35-3 85-66 102-44 12-97-5Z"/>
+<path fill="#af391b" d="M529 237q85 24 126-32-33 80-138 49z"/>
+<path fill="url(#cream)" d="M600 192c26-6 42 5 72-37q0 59-44 91l5-17-14 5 6-13-13-1 6-9z"/>
+<!-- Far ear and legs -->
+<path fill="#8b311c" d="M474 97q-3-20 8-50 15 11 29 38Z"/><path fill="#392732" d="m477 76 5-29 12 12z"/>
+<path fill="url(#socks)" d="m475 179 14 60q-1 8-15 12l-2 7h26l17-75Z"/>
+<!-- Back, hind leg and shoulder -->
+<path fill="url(#fur)" d="M471 114q28 16 58-11c1 53 78 65 59 139l6-5-8 14q-10 9-68 6l-30-51q-29-30-17-92"/>
+<path fill="#b73a16" d="M531 245q-28-65 55-38-57-11-35 26l20 3-22 18-28 2z"/>
+<path fill="#f3811c" d="M547 248c-18-9-13-53 24-43 18 5 27 44-2 49l-42 2q0-11 20-8Z"/>
+<path fill="url(#socks)" d="M488 180q15 46 18 64c-2 6-13 2-14 15h30l5-69z"/>
+<path fill="#fe9a24" d="M517 135q14 15 18 44l-12-9 5 28-19 29-22-51z"/>
+<!-- Chest and white cheek -->
+<path fill="url(#cream)" d="M425 99q25-1 48-14l52 19q0 14-15 33 13 21 7 40l-6-8q4 22-14 53l-4-16-6 5q-24-35-16-66l-9 5 6-24q-21-4-43-27"/>
+<path fill="#f6b26b" d="M463 125q37 12 61-13l-13 24-17 12 3-9q-15 1-34-14Z"/>
+<path fill="url(#fur)" d="M424 98q28-2 43-16 17-13 36-7 10-20 45-39-2 39-17 62l12 12-9-1 7 10-27-3-12-5 3 8q-21-19-44-9l-22 2Z"/>
+<path fill="#442531" d="M506 78q14-24 42-42-2 28-10 44l-5-19-17 17Z"/>
+<path fill="#8d341d" d="M506 80q7-14 31-27l-12 43z"/><path fill="#ffb353" d="M505 85q15-21 26-24l-8 20-2-6-5 15Z"/>
+<path fill="#fff2cb" d="M449 98q7 2 15 0l15 8-17 5-17 2-20-13Z"/>
+<path fill="#27212c" d="M420 96q7-4 16 2l-5 8q-10-4-11-10m44-5q8-8 20-2l-5 1q-7 8-15 1Z"/>
+<circle cx="470" cy="90" r="1.5" fill="#fff9db"/>
+<path d="M433 107q8 7 24 6" stroke="#552724" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+<path d="M467 84q9-6 17-2m13 13 6 6m-12-4 4 5m56 56 7 10m-2-6 9 10" stroke="#ffc458" stroke-width="2" stroke-linecap="round"/>
+<!-- Constellation -->
+<path fill="none" stroke="#c87930" stroke-width="1" stroke-dasharray="3 4" d="m281 84 40-43 35 29 53-35"/>
+<g fill="#df7e25"><use href="#glint" transform="translate(356 70) scale(1.12)"/><circle cx="281" cy="84" r="2.5"/><circle cx="321" cy="41" r="3"/></g>
+<g fill="#fffde8"><use href="#glint" transform="translate(409 35) scale(.55)"/><use href="#glint" transform="translate(393 79) scale(.48)"/><use href="#glint" transform="translate(612 122) scale(.52)"/></g>
+<g fill="#ffc251"><circle cx="374" cy="230" r="2"/><circle cx="394" cy="204" r="2"/><circle cx="442" cy="216" r="1.5"/><circle cx="655" cy="146" r="2"/><circle cx="673" cy="211" r="2"/><use href="#glint" transform="translate(422 239) scale(.53)"/></g>
+<path fill="#142e34" d="M210 300q138-27 195-18l-8-25 16 21-4-35 13 35 17-20-7 21q86 10 183-1l18-24-4 18 13-10-2 10 31-29 8 20q42-6 81-42v79Z"/>
+<rect width="100%" height="100%" filter="url(#grain)" opacity=".12" style="mix-blend-mode:multiply"/>
+<rect width="100%" height="100%" fill="url(#mist)"/>
+</svg>
+</template>
+</body></html>

@@ -1,0 +1,24 @@
+{
+  "hours": 72,
+  "limits": {"技术新闻":5, "开源项目":5, "科研论文":3, "社区热点":2},
+  "interests": {
+    "大模型": [5,"llm","大模型","language model","gpt","claude","gemini","deepseek","qwen"],
+    "智能体": [5,"agent","智能体","mcp","skills"],
+    "AI 编程": [5,"coding","codex","cursor","编程","copilot"],
+    "知识库": [4,"rag","retrieval","embedding","知识库"],
+    "多模态": [4,"多模态","multimodal","vision","视频生成"],
+    "科研": [4,"research","paper","科研","论文"],
+    "工程开发": [3,"python","rust","typescript","database","inference","推理","开源","开发者","github","docker"],
+    "人工智能": [3,"ai","人工智能","机器学习","neural","transformer","模型"]
+  },
+  "exclude": ["限时优惠","报名通道","抽奖","招聘","车载","座舱","荒诞事件","no-filter"],
+  "feeds": {
+    "量子位":"https://www.qbitai.com/feed",
+    "IT之家":"https://www.ithome.com/rss/",
+    "OpenAI":"https://openai.com/news/rss.xml",
+    "GitHub Blog":"https://github.blog/feed/",
+    "Hugging Face":"https://huggingface.co/blog/feed.xml"
+  },
+  "repos":["ollama/ollama","langchain-ai/langchain"],
+  "ai":{"max_output_tokens":2400}
+}

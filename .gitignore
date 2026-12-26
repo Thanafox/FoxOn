@@ -1,0 +1,14 @@
+__pycache__/
+*.tmp
+*.sqlite3*
+cache.json
+.env
+.env.*
+!.env.example
+config.json
+*.log
+*.zip
+dist/
+.venv/
+首次定时运行诊断.md
+技术情报日报/
